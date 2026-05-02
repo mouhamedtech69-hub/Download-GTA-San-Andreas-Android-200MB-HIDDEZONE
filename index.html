@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحميل GTA San Andreas للأندرويد | HIDDEZONE</title>
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- خط عربي فاخر -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at top, #1a1a1a, #0a0a0a);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(12, 12, 12, 0.85);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.8), 0 0 40px rgba(212, 175, 55, 0.15);
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 3px solid #d4af37;
+            box-shadow: 0 0 30px #d4af37;
+            margin: 0 auto 25px;
+            object-fit: cover;
+            background: #000;
+            transition: transform 0.3s;
+        }
+        .logo:hover {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            background: linear-gradient(to left, #d4af37, #f9e076, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #aaa;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .game-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 24px;
+            padding: 30px 25px;
+            margin: 20px 0 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .game-title {
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: #d4af37;
+            text-shadow: 0 0 20px rgba(212,175,55,0.6);
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .info-grid {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            color: #ddd;
+            font-weight: 600;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(212,175,55,0.1);
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(212,175,55,0.2);
+        }
+
+        .info-item i {
+            color: #d4af37;
+            font-size: 1.3rem;
+        }
+
+        .size-badge {
+            background: #d4af37;
+            color: #000;
+            font-weight: bold;
+            padding: 2px 14px;
+            border-radius: 20px;
+            margin-right: 5px;
+            font-size: 1rem;
+        }
+
+        .features {
+            text-align: right;
+            margin: 25px 0 15px;
+            padding: 0 10px;
+        }
+
+        .features h3 {
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: flex-start;
+            border-bottom: 1px solid rgba(212,175,55,0.2);
+            padding-bottom: 8px;
+        }
+
+        .features ul {
+            list-style: none;
+        }
+
+        .features li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: #ccc;
+        }
+
+        .features li i {
+            color: #d4af37;
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .unlock-steps {
+            background: rgba(212,175,55,0.05);
+            border: 1px dashed #d4af37;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 25px 0 15px;
+            text-align: right;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 12px 0;
+            flex-wrap: wrap;
+        }
+
+        .step-number {
+            background: #333;
+            color: #d4af37;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border: 2px solid #d4af37;
+            flex-shrink: 0;
+        }
+
+        .step.completed .step-number {
+            background: #d4af37;
+            color: #000;
+        }
+
+        .step-text {
+            flex: 1;
+            font-weight: 600;
+            color: #ddd;
+        }
+
+        .step.completed .step-text {
+            color: #d4af37;
+        }
+
+        .step-btn {
+            background: transparent;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .step-btn:hover {
+            background: #d4af37;
+            color: #000;
+            box-shadow: 0 0 20px #d4af37;
+        }
+
+        .step.completed .step-btn {
+            background: rgba(212,175,55,0.2);
+            border-color: #d4af37;
+            color: #d4af37;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .download-direct {
+            display: inline-block;
+            width: 100%;
+            background: linear-gradient(45deg, #b8960c, #e6c300);
+            color: #000;
+            border: none;
+            padding: 18px;
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            margin-top: 25px;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(212,175,55,0.5);
+            opacity: 0.5;
+            pointer-events: none;
+            filter: grayscale(40%);
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .download-direct.active {
+            opacity: 1;
+            pointer-events: auto;
+            filter: grayscale(0%);
+            animation: glowPulse 2s infinite;
+        }
+
+        .download-direct.active:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(212,175,55,0.8);
+        }
+
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 20px #d4af37; }
+            50% { box-shadow: 0 0 40px #f9e076; }
+            100% { box-shadow: 0 0 20px #d4af37; }
+        }
+
+        .lock-msg {
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .lock-msg i {
+            color: #d4af37;
+        }
+
+        footer {
+            margin-top: 25px;
+            color: #666;
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+        }
+
+        @media (max-width: 500px) {
+            .container { padding: 25px 15px; }
+            .game-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- لوجو القناة -->
+        <img src="https://i.ibb.co/BHmr6hLX/20260402-150823.png" alt="HIDDEZONE Logo" class="logo">
+
+        <h1>HIDDEZONE</h1>
+        <p class="subtitle">وجهتك الأولى للألعاب والترفيه</p>
+
+        <!-- بطاقة اللعبة (للهواتف) -->
+        <div class="game-card">
+            <div class="game-title">GTA San Andreas للأندرويد</div>
+            <div class="info-grid">
+                <div class="info-item"><i class="fas fa-hdd"></i> الحجم: <span class="size-badge">200 Mo</span></div>
+                <div class="info-item"><i class="fas fa-mobile-alt"></i> أندرويد</div>
+                <div class="info-item"><i class="fas fa-download"></i> تثبيت مباشر</div>
+            </div>
+
+            <div class="features">
+                <h3><i class="fas fa-star"></i> المميزات</h3>
+                <ul>
+                    <li><i class="fas fa-box-open"></i> لعبة كاملة مع ملفات OBB جاهزة</li>
+                    <li><i class="fas fa-language"></i> دعم كامل للغة العربية</li>
+                    <li><i class="fas fa-mobile-alt"></i> تعمل على جميع الهواتف والأجهزة اللوحية</li>
+                    <li><i class="fas fa-compress"></i> مضغوطة بحجم صغير للنت المحدود</li>
+                    <li><i class="fas fa-check-circle"></i> تثبيت سهل بنقرة واحدة بدون روت</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- خطوات فتح التحميل المباشر -->
+        <div class="unlock-steps">
+            <h3 style="color:#d4af37; margin-bottom:15px; display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-lock-open"></i> لفتح رابط التحميل المباشر
+            </h3>
+            <div class="step" id="step1">
+                <span class="step-number">1</span>
+                <span class="step-text">اشترك في قناة HIDDEZONE</span>
+                <a href="https://youtube.com/@hiddezone?si=tKTVwSgpbjl4l_jI" target="_blank" class="step-btn" id="subscribeBtn">
+                    <i class="fab fa-youtube"></i> اشترك الآن
+                </a>
+            </div>
+            <div class="step" id="step2">
+                <span class="step-number">2</span>
+                <span class="step-text">ادعم المطور (زر سمارت لينك)</span>
+                <a href="https://www.profitablecpmratenetwork.com/avgwhkcjvr?key=43fd03fec1e87fdb951483f9eb35a7fe" target="_blank" class="step-btn" id="supportBtn">
+                    <i class="fas fa-hand-holding-heart"></i> دعم المطور
+                </a>
+            </div>
+        </div>
+
+        <!-- زر التحميل المباشر (مقفل حتى إتمام الخطوات) -->
+        <a href="https://www.mediafire.com/file/tl8ctzmye3pdcgq/GTA+SA+ALL+GPU+100MB.7z/file" target="_blank" class="download-direct" id="directDownload">
+            <i class="fas fa-cloud-download-alt"></i> تحميل مباشر من MediaFire
+        </a>
+        <div class="lock-msg" id="lockMessage">
+            <i class="fas fa-lock"></i> يجب الاشتراك وزيارة رابط الدعم أولاً
+        </div>
+
+        <footer>
+            © 2026 HIDDEZONE - جميع الحقوق محفوظة.
+        </footer>
+    </div>
+
+    <script>
+        const subscribeBtn = document.getElementById('subscribeBtn');
+        const supportBtn = document.getElementById('supportBtn');
+        const directDownload = document.getElementById('directDownload');
+        const lockMessage = document.getElementById('lockMessage');
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+
+        let subscribed = false;
+        let supported = false;
+
+        function checkActivation() {
+            if (subscribed && supported) {
+                directDownload.classList.add('active');
+                lockMessage.innerHTML = '<i class="fas fa-unlock-alt"></i> تم فتح التحميل! اضغط على الزر أعلاه';
+                lockMessage.style.color = '#d4af37';
+            }
+        }
+
+        subscribeBtn.addEventListener('click', function(e) {
+            setTimeout(() => {
+                if (!subscribed) {
+                    subscribed = true;
+                    step1.classList.add('completed');
+                    subscribeBtn.innerHTML = '<i class="fas fa-check"></i> تم الاشتراك';
+                    checkActivation();
+                }
+            }, 500);
+        });
+
+        supportBtn.addEventListener('click', function(e) {
+            setTimeout(() => {
+                if (!supported) {
+                    supported = true;
+                    step2.classList.add('completed');
+                    supportBtn.innerHTML = '<i class="fas fa-check"></i> تمت الزيارة';
+                    checkActivation();
+                }
+            }, 500);
+        });
+
+        directDownload.addEventListener('click', function(e) {
+            if (!directDownload.classList.contains('active')) {
+                e.preventDefault();
+                alert('⚠️ يجب عليك الاشتراك في القناة وزيارة رابط دعم المطور أولاً.');
+            }
+        });
+    </script>
+</body>
+</html>
