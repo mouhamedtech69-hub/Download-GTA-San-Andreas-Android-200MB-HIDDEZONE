@@ -1,438 +1,1436 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تحميل GTA San Andreas للأندرويد | HIDDEZONE</title>
-    <!-- أيقونات Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- خط عربي فاخر -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <meta name="description" content="BUSINESS_NAME_HERE - Premium local service. Owned by OWNER_NAME_HERE. Call us at PHONE_NUMBER_HERE.">
+    <title>BUSINESS_NAME_HERE | Premium Local Service</title>
+
+    <!-- Google Fonts - Inter (clean, modern, SaaS-style typography) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
-        * {
+        :root {
+            /* === COLOR PALETTE - Edit these to change the entire theme === */
+            --bg-primary: #fdfaf7;
+            --bg-secondary: #f7f3ee;
+            --bg-white: #ffffff;
+            --text-primary: #1c1c1e;
+            --text-secondary: #5a5a5e;
+            --text-muted: #8e8e93;
+            --accent: #c8963e;
+            --accent-hover: #b8862e;
+            --accent-light: #f5ecd7;
+            --accent-dark: #8b6914;
+            --border: #e8e4df;
+            --border-light: #f0ece7;
+            --shadow-sm: 0 1px 2px rgba(28, 28, 30, 0.04);
+            --shadow-md: 0 4px 16px rgba(28, 28, 30, 0.06);
+            --shadow-lg: 0 12px 40px rgba(28, 28, 30, 0.10);
+            --shadow-xl: 0 24px 64px rgba(28, 28, 30, 0.14);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --max-width: 1100px;
+            --nav-height: 70px;
+        }
+
+        /* === GLOBAL RESET === */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         body {
-            font-family: 'Cairo', sans-serif;
-            background: radial-gradient(circle at top, #1a1a1a, #0a0a0a);
-            color: #fff;
+            font-family: var(--font-family);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
             min-height: 100vh;
+        }
+
+        /* === FADE-IN ON SCROLL (triggered by JS) === */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+                transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .fade-in-delay-1 {
+            transition-delay: 0.1s;
+        }
+        .fade-in-delay-2 {
+            transition-delay: 0.2s;
+        }
+        .fade-in-delay-3 {
+            transition-delay: 0.3s;
+        }
+        .fade-in-delay-4 {
+            transition-delay: 0.4s;
+        }
+        .fade-in-delay-5 {
+            transition-delay: 0.5s;
+        }
+
+        /* === NAVIGATION === */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: var(--nav-height);
+            background: rgba(253, 250, 247, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-light);
+            transition: var(--transition);
             display: flex;
             align-items: center;
-            justify-content: center;
-            padding: 20px;
-            position: relative;
         }
-
-        body::before {
-            content: "";
-            position: fixed;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 60%);
-            pointer-events: none;
+        .nav.scrolled {
+            box-shadow: var(--shadow-md);
+            background: rgba(253, 250, 247, 0.92);
         }
-
-        .container {
-            max-width: 700px;
+        .nav-inner {
+            max-width: var(--max-width);
             width: 100%;
-            background: rgba(12, 12, 12, 0.85);
-            backdrop-filter: blur(25px);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            border-radius: 30px;
-            padding: 40px 30px;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.8), 0 0 40px rgba(212, 175, 55, 0.15);
+            margin: 0 auto;
+            padding: 0 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.35rem;
+            letter-spacing: -0.4px;
+            color: var(--text-primary);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .nav-logo span {
+            color: var(--accent);
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color var(--transition);
+            position: relative;
+            letter-spacing: -0.2px;
+        }
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px;
+            transition: width var(--transition);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-cta {
+            background: var(--accent);
+            color: #fff !important;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all var(--transition) !important;
+            font-size: 0.9rem;
+            letter-spacing: -0.2px;
+            white-space: nowrap;
+        }
+        .nav-cta:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(200, 150, 62, 0.35);
+        }
+        .nav-cta::after {
+            display: none !important;
+        }
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+            z-index: 1001;
+        }
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2.5px;
+            background: var(--text-primary);
+            border-radius: 3px;
+            transition: var(--transition);
+            transform-origin: center;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(7.5px) rotate(45deg);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-7.5px) rotate(-45deg);
+        }
+
+        /* === HERO SECTION === */
+        .hero {
+            padding: 140px 28px 90px;
+            max-width: var(--max-width);
+            margin: 0 auto;
             text-align: center;
             position: relative;
-            z-index: 2;
-        }
-
-        .logo {
-            width: 110px;
-            height: 110px;
-            border-radius: 50%;
-            border: 3px solid #d4af37;
-            box-shadow: 0 0 30px #d4af37;
-            margin: 0 auto 25px;
-            object-fit: cover;
-            background: #000;
-            transition: transform 0.3s;
-        }
-        .logo:hover {
-            transform: rotate(5deg) scale(1.05);
-        }
-
-        h1 {
-            font-size: 2.8rem;
-            font-weight: 900;
-            letter-spacing: 2px;
-            margin-bottom: 5px;
-            background: linear-gradient(to left, #d4af37, #f9e076, #d4af37);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-transform: uppercase;
-        }
-
-        .subtitle {
-            font-size: 1.2rem;
-            color: #aaa;
-            margin-bottom: 30px;
-            letter-spacing: 1px;
-        }
-
-        .game-card {
-            background: rgba(255,255,255,0.02);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            border-radius: 24px;
-            padding: 30px 25px;
-            margin: 20px 0 25px;
-            backdrop-filter: blur(10px);
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 10px 30px rgba(0,0,0,0.5);
-        }
-
-        .game-title {
-            font-size: 2.4rem;
-            font-weight: 900;
-            color: #d4af37;
-            text-shadow: 0 0 20px rgba(212,175,55,0.6);
-            letter-spacing: 2px;
-            margin-bottom: 15px;
-        }
-
-        .info-grid {
+            min-height: 85vh;
             display: flex;
+            flex-direction: column;
+            align-items: center;
             justify-content: center;
-            gap: 25px;
-            flex-wrap: wrap;
-            margin: 20px 0;
-            color: #ddd;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: var(--accent-light);
+            color: var(--accent-dark);
             font-weight: 600;
+            font-size: 0.85rem;
+            padding: 8px 18px;
+            border-radius: 50px;
+            letter-spacing: 0.3px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(200, 150, 62, 0.2);
+        }
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.6rem);
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.08;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+        .hero h1 .highlight {
+            color: var(--accent);
+            position: relative;
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 540px;
+            margin: 0 auto 36px;
+            line-height: 1.55;
+            letter-spacing: -0.3px;
+        }
+        .hero-owner {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 1rem;
+            margin-bottom: 8px;
+            letter-spacing: -0.2px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 15px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: -0.3px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all var(--transition);
+            border: none;
+            font-family: var(--font-family);
+            white-space: nowrap;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 8px 28px rgba(200, 150, 62, 0.3);
+        }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 36px rgba(200, 150, 62, 0.4);
+        }
+        .btn-primary:active {
+            transform: scale(0.96);
+            transition: transform 0.1s;
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        .btn-outline:active {
+            transform: scale(0.96);
+            transition: transform 0.1s;
+        }
+        .btn svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+        /* Hero decorative blobs */
+        .hero-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .hero-blob-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #c8963e 0%, transparent 70%);
+            top: -60px;
+            right: -120px;
+        }
+        .hero-blob-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #a0a0a0 0%, transparent 70%);
+            bottom: -40px;
+            left: -100px;
+            opacity: 0.07;
         }
 
-        .info-item {
+        /* === SECTION STYLES === */
+        .section {
+            padding: 90px 28px;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+        .section-label {
+            display: inline-block;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+        .section-desc {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 560px;
+            line-height: 1.6;
+            letter-spacing: -0.2px;
+        }
+
+        /* === ABOUT SECTION === */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: center;
+        }
+        .about-image {
+            background: linear-gradient(135deg, #e8e0d5 0%, #f0e8db 30%, #e5d9c8 60%, #ece3d6 100%);
+            border-radius: var(--radius-xl);
+            aspect-ratio: 4/3;
             display: flex;
             align-items: center;
-            gap: 10px;
-            background: rgba(212,175,55,0.1);
-            padding: 8px 20px;
-            border-radius: 30px;
-            border: 1px solid rgba(212,175,55,0.2);
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
         }
-
-        .info-item i {
-            color: #d4af37;
-            font-size: 1.3rem;
+        .about-image-inner {
+            text-align: center;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: -0.2px;
         }
-
-        .size-badge {
-            background: #d4af37;
-            color: #000;
-            font-weight: bold;
-            padding: 2px 14px;
-            border-radius: 20px;
-            margin-right: 5px;
-            font-size: 1rem;
+        .about-image-inner svg {
+            width: 64px;
+            height: 64px;
+            stroke: var(--text-muted);
+            opacity: 0.5;
+            margin-bottom: 12px;
         }
-
-        .features {
-            text-align: right;
-            margin: 25px 0 15px;
-            padding: 0 10px;
+        .about-text h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            letter-spacing: -0.5px;
         }
-
-        .features h3 {
-            color: #d4af37;
-            margin-bottom: 15px;
-            font-size: 1.3rem;
+        .about-text p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 16px;
+            letter-spacing: -0.2px;
+        }
+        .about-highlights {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .about-highlights li {
             display: flex;
             align-items: center;
             gap: 8px;
-            justify-content: flex-start;
-            border-bottom: 1px solid rgba(212,175,55,0.2);
-            padding-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            letter-spacing: -0.2px;
         }
-
-        .features ul {
-            list-style: none;
-        }
-
-        .features li {
-            padding: 10px 0;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 1rem;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            color: #ccc;
-        }
-
-        .features li i {
-            color: #d4af37;
-            font-size: 1.2rem;
-            width: 24px;
-            text-align: center;
-        }
-
-        .unlock-steps {
-            background: rgba(212,175,55,0.05);
-            border: 1px dashed #d4af37;
-            border-radius: 16px;
-            padding: 20px;
-            margin: 25px 0 15px;
-            text-align: right;
-        }
-
-        .step {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin: 12px 0;
-            flex-wrap: wrap;
-        }
-
-        .step-number {
-            background: #333;
-            color: #d4af37;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            border: 2px solid #d4af37;
+        .about-highlights li svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--accent);
             flex-shrink: 0;
         }
 
-        .step.completed .step-number {
-            background: #d4af37;
-            color: #000;
+        /* === SERVICES SECTION === */
+        .services-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .services-header .section-desc {
+            margin: 0 auto;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .service-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: 32px 26px 28px;
+            border: 1px solid var(--border-light);
+            transition: all var(--transition);
+            cursor: default;
+            position: relative;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-xl);
+            border-color: transparent;
+        }
+        .service-card-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-md);
+            background: var(--accent-light);
+            margin-bottom: 20px;
+            transition: all var(--transition);
+        }
+        .service-card:hover .service-card-icon {
+            background: var(--accent);
+            transform: scale(1.08);
+        }
+        .service-card:hover .service-card-icon svg {
+            stroke: #fff;
+        }
+        .service-card-icon svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--accent);
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: stroke var(--transition);
+        }
+        .service-card h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+        }
+        .service-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            letter-spacing: -0.2px;
         }
 
-        .step-text {
-            flex: 1;
+        /* === GALLERY SECTION === */
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .gallery-item {
+            border-radius: var(--radius-lg);
+            aspect-ratio: 1/1;
+            background-size: cover;
+            background-position: center;
+            transition: all var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            /* Placeholder gradient - Replace with actual image URL */
+            background-image: linear-gradient(145deg, #e8e0d5 0%, #d5ccc0 40%, #eae3d8 100%);
+        }
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: var(--shadow-xl);
+        }
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0);
+            transition: background var(--transition);
+            border-radius: var(--radius-lg);
+        }
+        .gallery-item:hover::after {
+            background: rgba(0, 0, 0, 0.06);
+        }
+        .gallery-placeholder-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #b0a89c;
             font-weight: 600;
-            color: #ddd;
-        }
-
-        .step.completed .step-text {
-            color: #d4af37;
-        }
-
-        .step-btn {
-            background: transparent;
-            border: 2px solid #d4af37;
-            color: #d4af37;
-            padding: 8px 20px;
-            border-radius: 30px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-decoration: none;
-            display: inline-block;
-            font-family: 'Cairo', sans-serif;
-            font-size: 0.9rem;
-            white-space: nowrap;
-        }
-
-        .step-btn:hover {
-            background: #d4af37;
-            color: #000;
-            box-shadow: 0 0 20px #d4af37;
-        }
-
-        .step.completed .step-btn {
-            background: rgba(212,175,55,0.2);
-            border-color: #d4af37;
-            color: #d4af37;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            z-index: 1;
             pointer-events: none;
+            text-align: center;
+        }
+        .gallery-placeholder-label svg {
+            width: 36px;
+            height: 36px;
+            stroke: #b0a89c;
             opacity: 0.6;
+            margin-bottom: 6px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
         }
 
-        .download-direct {
-            display: inline-block;
-            width: 100%;
-            background: linear-gradient(45deg, #b8960c, #e6c300);
-            color: #000;
-            border: none;
-            padding: 18px;
-            font-size: 1.4rem;
-            font-weight: 900;
-            letter-spacing: 1px;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.4s ease;
-            margin-top: 25px;
-            text-decoration: none;
-            box-shadow: 0 10px 25px rgba(212,175,55,0.5);
-            opacity: 0.5;
-            pointer-events: none;
-            filter: grayscale(40%);
-            font-family: 'Cairo', sans-serif;
+        /* === CONTACT SECTION === */
+        .contact-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-xl);
+            padding: 48px 40px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto;
+            transition: all var(--transition);
+        }
+        .contact-card:hover {
+            box-shadow: var(--shadow-xl);
+        }
+        .contact-card .section-title {
+            font-size: 2rem;
+        }
+        .contact-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 28px;
+        }
+        .btn-whatsapp {
+            background: #25D366;
+            color: #fff;
+            box-shadow: 0 8px 28px rgba(37, 211, 102, 0.3);
+        }
+        .btn-whatsapp:hover {
+            background: #20ba57;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 36px rgba(37, 211, 102, 0.4);
+        }
+        .btn-whatsapp:active {
+            transform: scale(0.96);
+            transition: transform 0.1s;
+        }
+        .btn-call {
+            background: var(--text-primary);
+            color: #fff;
+            box-shadow: 0 8px 28px rgba(28, 28, 30, 0.25);
+        }
+        .btn-call:hover {
+            background: #2d2d30;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 36px rgba(28, 28, 30, 0.35);
+        }
+        .btn-call:active {
+            transform: scale(0.96);
+            transition: transform 0.1s;
+        }
+        .contact-info-text {
+            margin-top: 20px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            letter-spacing: -0.2px;
+        }
+        .contact-info-text strong {
+            color: var(--text-primary);
         }
 
-        .download-direct.active {
-            opacity: 1;
-            pointer-events: auto;
-            filter: grayscale(0%);
-            animation: glowPulse 2s infinite;
-        }
-
-        .download-direct.active:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 40px rgba(212,175,55,0.8);
-        }
-
-        @keyframes glowPulse {
-            0% { box-shadow: 0 0 20px #d4af37; }
-            50% { box-shadow: 0 0 40px #f9e076; }
-            100% { box-shadow: 0 0 20px #d4af37; }
-        }
-
-        .lock-msg {
-            color: #888;
-            font-size: 0.9rem;
-            margin-top: 8px;
+        /* === FLOATING WHATSAPP BUTTON === */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 999;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #25D366;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+            transition: all var(--transition);
+            cursor: pointer;
+            text-decoration: none;
+            animation: gentle-pulse 3s ease-in-out infinite;
+        }
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 14px 40px rgba(37, 211, 102, 0.5);
+        }
+        .floating-whatsapp svg {
+            width: 28px;
+            height: 28px;
+            fill: #fff;
+        }
+        @keyframes gentle-pulse {
+            0%,
+            100% {
+                box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+            }
+            50% {
+                box-shadow: 0 8px 44px rgba(37, 211, 102, 0.65);
+            }
         }
 
-        .lock-msg i {
-            color: #d4af37;
+        /* === HOW-TO-EDIT GUIDE SECTION === */
+        .guide-section {
+            background: #f0f4f8;
+            border-top: 1px solid #dde4ec;
+            border-bottom: 1px solid #dde4ec;
         }
-
-        footer {
-            margin-top: 25px;
-            color: #666;
+        .guide-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 60px 28px;
+        }
+        .guide-inner h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .guide-inner h2 svg {
+            width: 28px;
+            height: 28px;
+            stroke: #3b82f6;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .guide-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+            letter-spacing: -0.2px;
+        }
+        .guide-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .guide-step {
+            background: #fff;
+            border-radius: var(--radius-md);
+            padding: 24px 20px;
+            border: 1px solid #e2e8f0;
+            transition: all var(--transition);
+        }
+        .guide-step:hover {
+            box-shadow: var(--shadow-md);
+            border-color: #cbd5e1;
+        }
+        .guide-step-number {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            background: #3b82f6;
+            color: #fff;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+        .guide-step h4 {
+            font-weight: 700;
+            margin-bottom: 4px;
+            letter-spacing: -0.3px;
+            font-size: 1rem;
+        }
+        .guide-step p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            letter-spacing: -0.1px;
+        }
+        .guide-step code {
+            background: #f1f5f9;
+            padding: 3px 8px;
+            border-radius: 4px;
             font-size: 0.8rem;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 20px;
+            font-weight: 600;
+            color: #e11d48;
+            letter-spacing: 0;
+            word-break: break-all;
         }
 
-        @media (max-width: 500px) {
-            .container { padding: 25px 15px; }
-            .game-title { font-size: 1.8rem; }
+        /* === FOOTER === */
+        .footer {
+            text-align: center;
+            padding: 36px 28px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            letter-spacing: -0.2px;
+            border-top: 1px solid var(--border-light);
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+        .footer strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 900px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .about-image {
+                aspect-ratio: 3/2;
+            }
+            .guide-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .nav-links {
+                gap: 18px;
+            }
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+                letter-spacing: -1px;
+            }
+            .section {
+                padding: 60px 20px;
+            }
+            .contact-card {
+                padding: 32px 22px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                max-width: 320px;
+                height: 100vh;
+                background: var(--bg-white);
+                flex-direction: column;
+                padding: 100px 32px 40px;
+                gap: 24px;
+                box-shadow: var(--shadow-xl);
+                transition: right var(--transition);
+                z-index: 999;
+                align-items: flex-start;
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .nav-links a {
+                font-size: 1.1rem;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .hero {
+                padding: 110px 16px 60px;
+                min-height: auto;
+            }
+            .hero h1 {
+                font-size: 2rem;
+                letter-spacing: -0.8px;
+            }
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            .section {
+                padding: 48px 16px;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .guide-steps {
+                grid-template-columns: 1fr;
+            }
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+                padding: 14px 24px;
+                font-size: 0.95rem;
+            }
+            .floating-whatsapp {
+                bottom: 18px;
+                right: 16px;
+                width: 50px;
+                height: 50px;
+            }
+            .floating-whatsapp svg {
+                width: 24px;
+                height: 24px;
+            }
+            .about-highlights {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+            }
+            .hero-buttons .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+            .nav-logo {
+                font-size: 1.1rem;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <!-- لوجو القناة -->
-        <img src="https://i.ibb.co/BHmr6hLX/20260402-150823.png" alt="HIDDEZONE Logo" class="logo">
 
-        <h1>HIDDEZONE</h1>
-        <p class="subtitle">وجهتك الأولى للألعاب والترفيه</p>
+    <!-- ============================================================ -->
+    <!-- NAVIGATION -->
+    <!-- ============================================================ -->
+    <nav class="nav" id="navbar">
+        <div class="nav-inner">
+            <!-- Replace BUSINESS_NAME_HERE with the actual business name -->
+            <a href="#" class="nav-logo">
+                <!-- Logo icon: small building/store SVG -->
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -4px; margin-right: 6px;">
+                    <path d="M3 21h18"/>
+                    <path d="M5 21V7l8-5 6 5v14"/>
+                    <path d="M9 21v-6h6v6"/>
+                </svg>
+                BUSINESS_NAME_HERE
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <!-- Replace PHONE_NUMBER_HERE with the actual phone number (for WhatsApp link) -->
+                <li><a href="https://wa.me/PHONE_NUMBER_HERE" class="nav-cta" target="_blank" rel="noopener">Book Now</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
 
-        <!-- بطاقة اللعبة (للهواتف) -->
-        <div class="game-card">
-            <div class="game-title">GTA San Andreas للأندرويد</div>
-            <div class="info-grid">
-                <div class="info-item"><i class="fas fa-hdd"></i> الحجم: <span class="size-badge">200 Mo</span></div>
-                <div class="info-item"><i class="fas fa-mobile-alt"></i> أندرويد</div>
-                <div class="info-item"><i class="fas fa-download"></i> تثبيت مباشر</div>
+    <!-- ============================================================ -->
+    <!-- HERO SECTION -->
+    <!-- ============================================================ -->
+    <section class="hero" id="hero">
+        <div class="hero-blob hero-blob-1"></div>
+        <div class="hero-blob hero-blob-2"></div>
+
+        <div class="hero-badge fade-in">
+            <!-- Star icon -->
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: -2px; margin-right: 4px; color: #b8862e;">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            Premium Local Service
+        </div>
+
+        <!-- Replace BUSINESS_NAME_HERE with the business name -->
+        <h1 class="fade-in fade-in-delay-1">
+            Welcome to<br><span class="highlight">BUSINESS_NAME_HERE</span>
+        </h1>
+
+        <!-- Replace OWNER_NAME_HERE with the owner's name -->
+        <p class="hero-owner fade-in fade-in-delay-2">
+            <!-- User icon -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -3px; margin-right: 4px;">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
+            </svg>
+            Owned & operated by <strong>OWNER_NAME_HERE</strong>
+        </p>
+
+        <p class="hero-subtitle fade-in fade-in-delay-2">
+            Experience exceptional service tailored just for you. We combine skill, passion, and attention to detail to deliver results you'll love.
+        </p>
+
+        <div class="hero-buttons fade-in fade-in-delay-3">
+            <!-- Replace PHONE_NUMBER_HERE with the actual phone number -->
+            <a href="tel:PHONE_NUMBER_HERE" class="btn btn-primary">
+                <!-- Phone icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                Call Now
+            </a>
+            <!-- Replace PHONE_NUMBER_HERE with the actual phone number (include country code, no + sign) -->
+            <a href="https://wa.me/PHONE_NUMBER_HERE" class="btn btn-outline" target="_blank" rel="noopener">
+                <!-- Message bubble icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ABOUT SECTION -->
+    <!-- ============================================================ -->
+    <section class="section" id="about">
+        <span class="section-label fade-in">About Us</span>
+        <div class="about-grid">
+            <div class="about-image fade-in fade-in-delay-1">
+                <div class="about-image-inner">
+                    <!-- Camera/image placeholder icon -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="4" width="20" height="16" rx="3"/>
+                        <circle cx="12" cy="13" r="3"/>
+                        <path d="M8 4l1.5-2h5L16 4"/>
+                    </svg>
+                    <br>
+                    <!-- Replace this div's background-image with your photo -->
+                    Your Photo Here
+                </div>
             </div>
-
-            <div class="features">
-                <h3><i class="fas fa-star"></i> المميزات</h3>
-                <ul>
-                    <li><i class="fas fa-box-open"></i> لعبة كاملة مع ملفات OBB جاهزة</li>
-                    <li><i class="fas fa-language"></i> دعم كامل للغة العربية</li>
-                    <li><i class="fas fa-mobile-alt"></i> تعمل على جميع الهواتف والأجهزة اللوحية</li>
-                    <li><i class="fas fa-compress"></i> مضغوطة بحجم صغير للنت المحدود</li>
-                    <li><i class="fas fa-check-circle"></i> تثبيت سهل بنقرة واحدة بدون روت</li>
+            <div class="about-text fade-in fade-in-delay-2">
+                <h3>Crafted with passion,<br>delivered with care</h3>
+                <p>
+                    <!-- Replace BUSINESS_NAME_HERE with the business name -->
+                    At <strong>BUSINESS_NAME_HERE</strong>, we believe every client deserves an experience that's both relaxing and transformative.
+                    With years of expertise and a commitment to excellence, we've built a space where quality meets comfort.
+                </p>
+                <p>
+                    <!-- Replace OWNER_NAME_HERE with the owner's name -->
+                    Led by <strong>OWNER_NAME_HERE</strong>, our team treats every visit as an opportunity to exceed expectations.
+                </p>
+                <ul class="about-highlights">
+                    <li>
+                        <!-- Check icon -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        Licensed & Certified
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        5-Star Rated
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        Premium Products
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        Cozy Atmosphere
+                    </li>
                 </ul>
             </div>
         </div>
+    </section>
 
-        <!-- خطوات فتح التحميل المباشر -->
-        <div class="unlock-steps">
-            <h3 style="color:#d4af37; margin-bottom:15px; display:flex; align-items:center; gap:10px;">
-                <i class="fas fa-lock-open"></i> لفتح رابط التحميل المباشر
-            </h3>
-            <div class="step" id="step1">
-                <span class="step-number">1</span>
-                <span class="step-text">اشترك في قناة HIDDEZONE</span>
-                <a href="https://youtube.com/@hiddezone?si=tKTVwSgpbjl4l_jI" target="_blank" class="step-btn" id="subscribeBtn">
-                    <i class="fab fa-youtube"></i> اشترك الآن
-                </a>
+    <!-- ============================================================ -->
+    <!-- SERVICES SECTION -->
+    <!-- ============================================================ -->
+    <section class="section" id="services">
+        <div class="services-header fade-in">
+            <span class="section-label">What We Offer</span>
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-desc">Explore our range of premium services designed to help you look and feel your absolute best.</p>
+        </div>
+        <div class="services-grid">
+            <!-- Service Card 1 - Edit service name and description below -->
+            <div class="service-card fade-in fade-in-delay-1">
+                <div class="service-card-icon">
+                    <!-- Scissors icon -->
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="7" cy="7" r="3"/>
+                        <circle cx="17" cy="17" r="3"/>
+                        <line x1="9.5" y1="9.5" x2="14.5" y2="14.5"/>
+                        <line x1="14.5" y1="9.5" x2="9.5" y2="14.5"/>
+                    </svg>
+                </div>
+                <!-- Replace with your service name -->
+                <h4>Haircut & Styling</h4>
+                <!-- Replace with your service description -->
+                <p>Precision cuts and modern styling tailored to your face shape and personal style.</p>
             </div>
-            <div class="step" id="step2">
-                <span class="step-number">2</span>
-                <span class="step-text">ادعم المطور (زر سمارت لينك)</span>
-                <a href="https://www.profitablecpmratenetwork.com/avgwhkcjvr?key=43fd03fec1e87fdb951483f9eb35a7fe" target="_blank" class="step-btn" id="supportBtn">
-                    <i class="fas fa-hand-holding-heart"></i> دعم المطور
-                </a>
+
+            <!-- Service Card 2 -->
+            <div class="service-card fade-in fade-in-delay-2">
+                <div class="service-card-icon">
+                    <!-- Razor/blade icon -->
+                    <svg viewBox="0 0 24 24">
+                        <rect x="6" y="3" width="4" height="16" rx="1.5"/>
+                        <line x1="8" y1="19" x2="8" y2="22"/>
+                        <path d="M10 7l8-2v12l-8-2"/>
+                    </svg>
+                </div>
+                <!-- Replace with your service name -->
+                <h4>Beard Grooming</h4>
+                <!-- Replace with your service description -->
+                <p>Expert beard shaping, trimming, and conditioning for a sharp, polished look.</p>
+            </div>
+
+            <!-- Service Card 3 -->
+            <div class="service-card fade-in fade-in-delay-3">
+                <div class="service-card-icon">
+                    <!-- Facial/spa mask icon -->
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="10" r="7"/>
+                        <circle cx="9" cy="9" r="1.2" fill="currentColor"/>
+                        <circle cx="15" cy="9" r="1.2" fill="currentColor"/>
+                        <path d="M8 13c1.5 2 6.5 2 8 0" stroke="currentColor" fill="none"/>
+                    </svg>
+                </div>
+                <!-- Replace with your service name -->
+                <h4>Facial Treatment</h4>
+                <!-- Replace with your service description -->
+                <p>Deep-cleansing facials that rejuvenate skin and leave you feeling refreshed.</p>
+            </div>
+
+            <!-- Service Card 4 -->
+            <div class="service-card fade-in fade-in-delay-1">
+                <div class="service-card-icon">
+                    <!-- Hair coloring / droplet icon -->
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2L6 11c-3 5.5 0 10 6 10s9-4.5 6-10L12 2z"/>
+                        <circle cx="12" cy="16" r="2.5"/>
+                    </svg>
+                </div>
+                <!-- Replace with your service name -->
+                <h4>Hair Coloring</h4>
+                <!-- Replace with your service description -->
+                <p>Vibrant, long-lasting color treatments using salon-grade professional products.</p>
+            </div>
+
+            <!-- Service Card 5 -->
+            <div class="service-card fade-in fade-in-delay-2">
+                <div class="service-card-icon">
+                    <!-- Massage / relaxation icon -->
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8-8-3.6-8-8z"/>
+                        <circle cx="8" cy="10" r="1.3" fill="currentColor"/>
+                        <circle cx="16" cy="10" r="1.3" fill="currentColor"/>
+                        <path d="M8 14c2 2.5 6 2.5 8 0" stroke="currentColor" fill="none"/>
+                    </svg>
+                </div>
+                <!-- Replace with your service name -->
+                <h5>Relaxation Massage</h5>
+                <!-- Replace with your service description -->
+                <p>Soothing massage therapy to melt away stress and tension from head to toe.</p>
+            </div>
+
+            <!-- Service Card 6 -->
+            <div class="service-card fade-in fade-in-delay-3">
+                <div class="service-card-icon">
+                    <!-- Kids / child icon -->
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="7" r="3.5"/>
+                        <path d="M5 18c0-3.9 3.1-7 7-7s7 3.1 7 7"/>
+                        <line x1="3" y1="21" x2="21" y2="21"/>
+                    </svg>
+                </div>
+                <!-- Replace with your service name -->
+                <h4>Kids Haircut</h4>
+                <!-- Replace with your service description -->
+                <p>Gentle, patient service for the little ones in a friendly, welcoming environment.</p>
             </div>
         </div>
+    </section>
 
-        <!-- زر التحميل المباشر (مقفل حتى إتمام الخطوات) -->
-        <a href="https://www.mediafire.com/file/tl8ctzmye3pdcgq/GTA+SA+ALL+GPU+100MB.7z/file" target="_blank" class="download-direct" id="directDownload">
-            <i class="fas fa-cloud-download-alt"></i> تحميل مباشر من MediaFire
-        </a>
-        <div class="lock-msg" id="lockMessage">
-            <i class="fas fa-lock"></i> يجب الاشتراك وزيارة رابط الدعم أولاً
+    <!-- ============================================================ -->
+    <!-- GALLERY SECTION (Optional) -->
+    <!-- ============================================================ -->
+    <section class="section" id="gallery">
+        <div class="gallery-header fade-in">
+            <span class="section-label">Our Work</span>
+            <h2 class="section-title">Gallery</h2>
+            <p class="section-desc">A glimpse into our space and the results we deliver every day.</p>
         </div>
-
-        <footer>
-            © 2026 HIDDEZONE - جميع الحقوق محفوظة.
-        </footer>
+        <div class="gallery-grid">
+            <!-- Gallery Item 1 - Replace background-image with your image URL -->
+            <div class="gallery-item fade-in fade-in-delay-1"
+            style="background-image: linear-gradient(145deg, #d5cfc6 0%, #c4bbb0 40%, #dbd3c9 100%);">
+            <span class="gallery-placeholder-label">
+                <!-- Image icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="3"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <polyline points="21 15 16 10 5 21"/>
+                </svg>
+                Image 1
+            </span>
+        </div>
+        <!-- Gallery Item 2 -->
+        <div class="gallery-item fade-in fade-in-delay-2"
+        style="background-image: linear-gradient(145deg, #e0d9cf 0%, #cfc6b9 40%, #e5ded4 100%);">
+        <span class="gallery-placeholder-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            Image 2
+        </span>
     </div>
+    <!-- Gallery Item 3 -->
+    <div class="gallery-item fade-in fade-in-delay-3"
+    style="background-image: linear-gradient(145deg, #ccc4b8 0%, #bdb4a6 40%, #d2c9bc 100%);">
+    <span class="gallery-placeholder-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+        </svg>
+        Image 3
+    </span>
+</div>
+<!-- Gallery Item 4 -->
+<div class="gallery-item fade-in fade-in-delay-1"
+style="background-image: linear-gradient(145deg, #e5ded4 0%, #d5cec2 40%, #ebe4da 100%);">
+<span class="gallery-placeholder-label">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="3"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <polyline points="21 15 16 10 5 21"/>
+    </svg>
+    Image 4
+</span>
+</div>
+<!-- Gallery Item 5 -->
+<div class="gallery-item fade-in fade-in-delay-2"
+style="background-image: linear-gradient(145deg, #d9d1c5 0%, #c8bfb1 40%, #dfd7cb 100%);">
+<span class="gallery-placeholder-label">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="3"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <polyline points="21 15 16 10 5 21"/>
+    </svg>
+    Image 5
+</span>
+</div>
+<!-- Gallery Item 6 -->
+<div class="gallery-item fade-in fade-in-delay-3"
+style="background-image: linear-gradient(145deg, #e8e1d7 0%, #d8d0c4 40%, #ede6dc 100%);">
+<span class="gallery-placeholder-label">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="3"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <polyline points="21 15 16 10 5 21"/>
+    </svg>
+    Image 6
+</span>
+</div>
+</div>
+</section>
 
-    <script>
-        const subscribeBtn = document.getElementById('subscribeBtn');
-        const supportBtn = document.getElementById('supportBtn');
-        const directDownload = document.getElementById('directDownload');
-        const lockMessage = document.getElementById('lockMessage');
-        const step1 = document.getElementById('step1');
-        const step2 = document.getElementById('step2');
+<!-- ============================================================ -->
+<!-- CONTACT SECTION -->
+<!-- ============================================================ -->
+<section class="section" id="contact">
+    <div class="contact-card fade-in">
+        <span class="section-label">Get In Touch</span>
+        <h2 class="section-title">Ready to visit us?</h2>
+        <p class="section-desc" style="margin: 0 auto 0;">
+            Call us directly or send a message on WhatsApp. We'll get back to you quickly.
+        </p>
+        <div class="contact-buttons">
+            <!-- Replace PHONE_NUMBER_HERE with the actual phone number -->
+            <a href="tel:PHONE_NUMBER_HERE" class="btn btn-call">
+                <!-- Phone icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                Call PHONE_NUMBER_HERE
+            </a>
+            <!-- Replace PHONE_NUMBER_HERE with the actual phone number (include country code, no + sign) -->
+            <a href="https://wa.me/PHONE_NUMBER_HERE" class="btn btn-whatsapp" target="_blank" rel="noopener">
+                <!-- WhatsApp-style icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+                </svg>
+                Chat on WhatsApp
+            </a>
+        </div>
+        <p class="contact-info-text">
+            <!-- Location pin icon -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -3px; margin-right: 3px;">
+                <circle cx="12" cy="10" r="3"/>
+                <path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z"/>
+            </svg>
+            We're located in <strong>Your City, Your Street</strong> — walk-ins welcome!
+        </p>
+    </div>
+</section>
 
-        let subscribed = false;
-        let supported = false;
+<!-- ============================================================ -->
+<!-- FLOATING WHATSAPP BUTTON -->
+<!-- ============================================================ -->
+<!-- Replace PHONE_NUMBER_HERE with the actual phone number (include country code, no + sign) -->
+<a href="https://wa.me/PHONE_NUMBER_HERE" class="floating-whatsapp" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+    </svg>
+</a>
 
-        function checkActivation() {
-            if (subscribed && supported) {
-                directDownload.classList.add('active');
-                lockMessage.innerHTML = '<i class="fas fa-unlock-alt"></i> تم فتح التحميل! اضغط على الزر أعلاه';
-                lockMessage.style.color = '#d4af37';
-            }
+<!-- ============================================================ -->
+<!-- HOW TO EDIT GUIDE SECTION -->
+<!-- ============================================================ -->
+<section class="guide-section" id="guide">
+    <div class="guide-inner fade-in">
+        <!-- Info/book icon -->
+        <h2>
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="13"/>
+                <circle cx="12" cy="16" r="0.8" fill="currentColor"/>
+            </svg>
+            How to Edit This Template
+        </h2>
+        <p class="guide-subtitle">Follow these simple steps to customize the landing page for your business. No coding skills needed!</p>
+        <div class="guide-steps">
+            <div class="guide-step">
+                <div class="guide-step-number">1</div>
+                <h4>Change Business Name</h4>
+                <p>Search for <code>BUSINESS_NAME_HERE</code> in the file and replace it with your business name. It appears in the navigation, hero section, and about section.</p>
+            </div>
+            <div class="guide-step">
+                <div class="guide-step-number">2</div>
+                <h4>Update Phone Number</h4>
+                <p>Search for <code>PHONE_NUMBER_HERE</code> and replace it with your phone number. For WhatsApp links, use your number <strong>with country code, no spaces and no + sign</strong> (e.g., <code>1234567890</code>).</p>
+            </div>
+            <div class="guide-step">
+                <div class="guide-step-number">3</div>
+                <h4>Edit Services & Owner Name</h4>
+                <p>Search for <code>OWNER_NAME_HERE</code> to add your name. Each service card has a title and description — simply type over the placeholder text to list your own services.</p>
+            </div>
+            <div class="guide-step">
+                <div class="guide-step-number">4</div>
+                <h4>Replace Gallery Images</h4>
+                <p>Find each <code>.gallery-item</code> in the code. Replace the <code>background-image: linear-gradient(...)</code> with <code>background-image: url('your-image.jpg')</code> for each gallery slot.</p>
+            </div>
+            <div class="guide-step">
+                <div class="guide-step-number">5</div>
+                <h4>Change Colors (Optional)</h4>
+                <p>At the top of the <code>&lt;style&gt;</code> block, look for <code>:root</code> variables. Change <code>--accent</code> and <code>--accent-hover</code> to match your brand color.</p>
+            </div>
+            <div class="guide-step">
+                <div class="guide-step-number">6</div>
+                <h4>Save & Upload</h4>
+                <p>Save the file as <code>index.html</code> and upload it to your web hosting. That's it — your professional landing page is live!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- FOOTER -->
+<!-- ============================================================ -->
+<footer class="footer">
+    <p>&copy; <span id="currentYear"></span> <strong>BUSINESS_NAME_HERE</strong>. All rights reserved. | Built with care by <strong>OWNER_NAME_HERE</strong></p>
+</footer>
+
+<!-- ============================================================ -->
+<!-- SCRIPTS (Minimal vanilla JS - no external libraries) -->
+<!-- ============================================================ -->
+<script>
+    (function() {
+        // === Set current year in footer ===
+        const yearSpan = document.getElementById('currentYear');
+        if (yearSpan) {
+            yearSpan.textContent = new Date().getFullYear();
         }
 
-        subscribeBtn.addEventListener('click', function(e) {
-            setTimeout(() => {
-                if (!subscribed) {
-                    subscribed = true;
-                    step1.classList.add('completed');
-                    subscribeBtn.innerHTML = '<i class="fas fa-check"></i> تم الاشتراك';
-                    checkActivation();
-                }
-            }, 500);
-        });
+        // === Mobile hamburger menu toggle ===
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        if (hamburger && navLinks) {
+            hamburger.addEventListener('click', function() {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+            // Close menu when a link is clicked
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+        }
 
-        supportBtn.addEventListener('click', function(e) {
-            setTimeout(() => {
-                if (!supported) {
-                    supported = true;
-                    step2.classList.add('completed');
-                    supportBtn.innerHTML = '<i class="fas fa-check"></i> تمت الزيارة';
-                    checkActivation();
+        // === Navbar shadow on scroll ===
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', function() {
+            if (navbar) {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
                 }
-            }, 500);
-        });
-
-        directDownload.addEventListener('click', function(e) {
-            if (!directDownload.classList.contains('active')) {
-                e.preventDefault();
-                alert('⚠️ يجب عليك الاشتراك في القناة وزيارة رابط دعم المطور أولاً.');
             }
         });
-    </script>
+
+        // === Scroll-triggered fade-in animations (Intersection Observer) ===
+        const fadeElements = document.querySelectorAll('.fade-in');
+        if (fadeElements.length > 0 && 'IntersectionObserver' in window) {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px 0px -40px 0px',
+                threshold: 0.12
+            };
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        // Once visible, stop observing for performance
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            fadeElements.forEach(el => observer.observe(el));
+        } else if (fadeElements.length > 0) {
+            // Fallback for older browsers: show all elements immediately
+            fadeElements.forEach(el => el.classList.add('visible'));
+        }
+    })();
+</script>
+
 </body>
 </html>
